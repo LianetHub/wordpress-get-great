@@ -1,5 +1,12 @@
 <?php
 
+// Loaded by the existing functions.php as well: upload before dependent templates.
+function gg_is_exhibition_service()
+{
+	$post_id = get_queried_object_id();
+	return is_singular('services') && ($post_id === 933 || get_post_field('post_name', $post_id) === 'vystavochnye-stendy');
+}
+
 if (function_exists('acf_add_options_page')) {
 	acf_add_options_page([
 		'page_title'    => 'Настройки темы',
@@ -142,6 +149,11 @@ function my_register_blocks()
 			'desc'  => 'Сетка изображений лицензий с названиями',
 			'icon'  => 'awards',
 		],
+		'service-intro' => [
+			'title' => 'Об услуге',
+			'desc'  => 'Компактный вводный блок с якорной навигацией',
+			'icon'  => 'editor-alignleft',
+		],
 	];
 
 	foreach ($blocks as $name => $settings) {
@@ -158,10 +170,90 @@ function my_register_blocks()
 			'supports'        => [
 				'align' => false,
 				'jsx'   => true,
-				'mode'  => !$is_global_only
+				'mode'  => !$is_global_only && $name !== 'service-intro'
 			],
 		]);
 	}
+}
+
+// Keep existing intro blocks in the same field-based editor as other sections,
+// even when their saved attributes still contain mode: "preview".
+// Override the editor props only; do not rewrite content or field values.
+add_action('enqueue_block_editor_assets', 'gg_service_intro_editor_assets');
+function gg_service_intro_editor_assets()
+{
+	wp_add_inline_script(
+		'wp-block-editor',
+		<<<'JS'
+wp.hooks.addFilter('editor.BlockEdit', 'get-great/service-intro-fields', function (BlockEdit) {
+    return function (props) {
+        if (props.name === 'acf/service-intro') {
+            props = Object.assign({}, props, {
+                attributes: Object.assign({}, props.attributes, { mode: 'edit' })
+            });
+        }
+        return wp.element.createElement(BlockEdit, props);
+    };
+});
+JS
+	);
+}
+
+add_filter('acf/load_field_group', 'gg_extend_loaded_field_groups');
+function gg_extend_loaded_field_groups($group)
+{
+	if (($group['key'] ?? '') === 'group_697c98dec38e1' && !empty($group['fields'])) {
+		foreach ($group['fields'] as &$field) {
+			if (($field['name'] ?? '') !== 'services_list' || empty($field['sub_fields'])) {
+				continue;
+			}
+
+			$names = array_column($field['sub_fields'], 'name');
+			if (in_array('is_extra', $names, true)) {
+				continue;
+			}
+
+			$field['sub_fields'][] = [
+				'key' => 'field_ggisextra01',
+				'label' => 'Дополнительная возможность',
+				'name' => 'is_extra',
+				'type' => 'true_false',
+				'instructions' => 'Если включено, пункт показывается после основных услуг, под подписью «Дополнительные возможности для мероприятия».',
+				'ui' => 1,
+				'default_value' => 0,
+				'parent_repeater' => 'field_6999591b0eb01',
+			];
+		}
+		unset($field);
+	}
+
+	if (($group['key'] ?? '') === 'group_699707c51d419') {
+		$names = array_column($group['fields'] ?? [], 'name');
+		if (!in_array('how_we_work_button', $names, true)) {
+			$group['fields'][] = [
+				'key' => 'field_gghwwbtn01',
+				'label' => 'Кнопка',
+				'name' => 'how_we_work_button',
+				'type' => 'clone',
+				'clone' => ['group_69614fa6e8cb4'],
+				'display' => 'group',
+				'layout' => 'block',
+				'prefix_label' => 0,
+				'prefix_name' => 1,
+				'conditional_logic' => [
+					[
+						[
+							'field' => 'field_699707c521a0d',
+							'operator' => '==',
+							'value' => 'local',
+						],
+					],
+				],
+			];
+		}
+	}
+
+	return $group;
 }
 
 add_filter('acf/load_value', 'force_source_value_on_options_page', 10, 3);

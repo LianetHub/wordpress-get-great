@@ -164,8 +164,8 @@ $(function () {
             const projectId = $btn.data('project-id');
             const $parentSection = $btn.closest('.services');
 
-            $parentSection.find('.services__item').removeClass('active');
-            $btn.addClass('active');
+            $parentSection.find('.services__item').removeClass('active').attr('aria-pressed', 'false');
+            $btn.addClass('active').attr('aria-pressed', 'true');
 
             $parentSection.find('.services__project').removeClass('active');
             $parentSection.find(`[data-project-target="${projectId}"]`).addClass('active');
@@ -665,14 +665,6 @@ $(function () {
             });
         });
     });
-
-    if ($('.services__slider').length) {
-        new MobileSwiper('.services__slider', {
-            slidesPerView: "auto",
-            slideToClickedSlide: true,
-            spaceBetween: 12,
-        }, 1199.98)
-    }
 
     if ($('.services__cards').length) {
         new MobileSwiper('.services__cards', {
@@ -1378,7 +1370,7 @@ $(function () {
 
         setSpollerAction(e) {
             const $el = $(e.target);
-            const $spollerTitle = $el.has("[data-spoller]") ? $el : $el.closest("[data-spoller]");
+            const $spollerTitle = $el.closest("[data-spoller]");
             const $spollersBlock = $spollerTitle.closest("[data-spollers]");
             const isOneSpoller = $spollersBlock.is("[data-one-spoller]");
             const $body = $spollerTitle.next();
@@ -1534,6 +1526,17 @@ $(function () {
     }
 
     window.dynamicAdapt = new DynamicAdapt("max");
+
+    // Initialize every service group after its mobile content has been moved.
+    $('.services__slider').each(function () {
+        new MobileSwiper(this, {
+            slidesPerView: "auto",
+            slideToClickedSlide: true,
+            spaceBetween: 12,
+            observer: true,
+            observeParents: true,
+        }, 1199.98);
+    });
 
     // сards tooltip
     const cardsTooltip = new TooltipManager({

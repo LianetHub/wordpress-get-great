@@ -24,7 +24,7 @@ function theme_enqueue_styles()
 	wp_enqueue_style('swiper', get_template_directory_uri() . '/assets/css/libs/swiper-bundle.min.css');
 	wp_enqueue_style('fancybox', get_template_directory_uri() . '/assets/css/libs/fancybox.css');
 	wp_enqueue_style('reset', get_template_directory_uri() . '/assets/css/reset.min.css');
-	wp_enqueue_style('main-style', get_template_directory_uri() . '/assets/css/style.min.css?v1.0.2');
+	wp_enqueue_style('main-style', get_template_directory_uri() . '/assets/css/style.min.css', [], '1.0.10');
 }
 add_action('wp_enqueue_scripts', 'theme_enqueue_styles');
 
@@ -56,7 +56,7 @@ function theme_enqueue_scripts()
 		$app_deps[] = 'yandex-smartcaptcha';
 	}
 
-	wp_enqueue_script('app-js', get_template_directory_uri() . '/assets/js/app.min.js', $app_deps, null, true);
+	wp_enqueue_script('app-js', get_template_directory_uri() . '/assets/js/app.min.js', $app_deps, '1.0.8', true);
 
 	wp_localize_script('app-js', 'great_ajax', [
 		'url' => admin_url('admin-ajax.php'),

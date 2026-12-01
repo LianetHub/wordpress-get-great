@@ -1,0 +1,444 @@
+@use "mixins" as *;
+@use "variables" as *;
+
+// Exhibition page variations use the existing type, spacing and corner shapes.
+.service-intro {
+	&__layout {
+		display: grid;
+		gap: 1.5rem;
+		padding: 1.125rem;
+		background: #f5f5f5;
+		border-radius: 2.25rem 0;
+
+		@media (min-width: $md4) {
+			padding: 2rem;
+			gap: 2rem;
+		}
+
+		@media (min-width: $md1) {
+			grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+			align-items: start;
+		}
+	}
+
+	&__main {
+		min-width: 0;
+	}
+
+	&__hint {
+		justify-content: flex-start;
+		text-align: left;
+	}
+
+	&__title {
+		margin-top: 1rem;
+		font-family: $font-gilroy;
+		font-weight: 700;
+		font-size: 2rem;
+		line-height: 1.15;
+		letter-spacing: -0.03em;
+
+		@media (min-width: $md4) {
+			font-size: 2.5rem;
+		}
+	}
+
+	&__text {
+		margin-top: 1.25rem;
+		font-size: 1rem;
+		line-height: 1.6;
+		color: #535862;
+	}
+
+	&__cards {
+		display: grid;
+		gap: 0.75rem;
+		min-width: 0;
+
+		@media (min-width: $md5) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		@media (min-width: $md3) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 1.5rem;
+		}
+	}
+
+	&__card {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		padding: 1.125rem;
+		border-radius: 2.25rem 0;
+		background: #fff;
+
+		@media (min-width: $md4) {
+			padding: 1.5rem;
+		}
+	}
+
+	&__card-icon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex: 0 0 auto;
+		width: 4rem;
+		height: 4rem;
+		padding: 0.75rem;
+		border-radius: 1.5rem 0;
+		background: #f5f5f5;
+		color: $accent;
+
+		@media (min-width: $md4) {
+			width: 4.5rem;
+			height: 4.5rem;
+		}
+
+		.service-intro__icon {
+			display: block;
+			width: 2.5rem;
+			height: 2.5rem;
+		}
+	}
+
+	&__card-title {
+		margin-top: 1.5rem;
+		font: 700 1.25rem/1.2 $font-gilroy;
+	}
+
+	&__card-text {
+		margin-top: 0.75rem;
+		color: #535862;
+		font-size: 1rem;
+		line-height: 1.5;
+	}
+
+	// Scale the desktop cards together with their grid to preserve proportions.
+	@media (min-width: $md3) {
+		&__cards {
+			width: 85%;
+			justify-self: center;
+			gap: 1.275rem;
+		}
+
+		&__card {
+			padding: 1.275rem;
+			border-radius: 1.9125rem 0;
+		}
+
+		&__card-icon {
+			width: 3.825rem;
+			height: 3.825rem;
+			padding: 0.6375rem;
+			border-radius: 1.275rem 0;
+
+			.service-intro__icon {
+				width: 2.125rem;
+				height: 2.125rem;
+			}
+		}
+
+		&__card-title {
+			margin-top: 1.275rem;
+			font-size: 1.0625rem;
+		}
+
+		&__card-text {
+			margin-top: 0.6375rem;
+			font-size: 0.875rem;
+		}
+	}
+
+	@media (min-width: $md1) {
+		&__layout { grid-template-columns: minmax(0, 1.04fr) minmax(0, 1.36fr); }
+		&__cards { width: 100%; }
+	}
+
+	&__nav {
+		grid-column: 1 / -1;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid #e4e5e7;
+	}
+
+	&__link.btn {
+		gap: 0.625rem;
+		padding: 0.875rem 1rem;
+		font-size: 0.875rem;
+		min-height: 2.75rem;
+
+		&::before {
+			content: none;
+		}
+
+		.service-intro__icon {
+			color: currentColor;
+		}
+
+		@media (max-width: $md5) {
+			width: 100%;
+			justify-content: flex-start;
+		}
+
+		&:focus-visible {
+			outline: 2px solid #fff;
+			outline-offset: 3px;
+		}
+	}
+
+	&__icon {
+		width: 1.25rem;
+		height: 1.25rem;
+		flex: 0 0 auto;
+	}
+}
+
+.services--exhibition {
+	.services__content {
+		display: grid;
+		gap: 1.5rem;
+		align-items: start;
+	}
+
+	.services__content>*,
+	.services__slider {
+		min-width: 0;
+		max-width: 100%;
+	}
+
+	.services__column {
+		display: none;
+	}
+
+	.services__item-note {
+		margin-top: 0.5rem;
+		font-size: 0.75rem;
+		line-height: 1.4;
+		color: $accent;
+	}
+
+	.services__items {
+		height: auto;
+		padding-top: 0;
+		align-items: stretch;
+	}
+
+	.services__item {
+		height: auto;
+		min-height: 0;
+		border-radius: 1.5rem 0;
+
+		&.active {
+			border-color: #ffb39a;
+			background: #fff4ee;
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
+		}
+
+		&:focus-visible {
+			outline: 2px solid $accent;
+			outline-offset: -3px;
+		}
+	}
+
+	.services__item-caption {
+		width: 100%;
+	}
+
+	.services__item-desc {
+		font-size: 1rem;
+		line-height: 1.5;
+		margin-top: 0.75rem;
+	}
+
+	.services__slider {
+		overflow: hidden;
+	}
+
+	.services__projects {
+		order: 1;
+	}
+
+	.services__project-image {
+		width: 100%;
+		max-height: 34rem;
+	}
+
+	.services__project-image img {
+		max-width: 100%;
+		object-fit: contain;
+	}
+
+	.services__project-info {
+		position: static;
+		margin: 1rem 0 0;
+		width: 100%;
+	}
+
+	.services__project--text {
+		min-height: 18rem;
+	}
+
+	.services__cta {
+		margin-top: 2rem;
+		display: flex;
+		justify-content: center;
+	}
+
+	@media (min-width: $md2) {
+		.services__column {
+			display: block;
+		}
+
+		.services__mobile {
+			display: none;
+		}
+
+		.services__items {
+			display: flex;
+			flex-direction: column;
+			gap: 0.5rem;
+		}
+
+		.services__projects {
+			order: 0;
+			position: sticky;
+			top: 8rem;
+		}
+
+		.services__slider {
+			overflow: visible;
+		}
+
+		.services__item {
+			padding: 1.125rem;
+		}
+
+		.services__item-caption {
+			font-size: 1.375rem;
+		}
+	}
+}
+
+.promo.promo--exhibition {
+	flex-direction: column;
+	justify-content: flex-start;
+	gap: 0;
+	height: auto;
+	min-height: 40rem;
+	padding: 7rem 0 2rem;
+
+	.promo__slider,
+	.swiper-wrapper,
+	.promo__slide {
+		height: 100%;
+	}
+
+	.promo__slide {
+		padding: 0;
+
+		&::before {
+			// On narrow screens the text spans almost the entire photograph.
+			background: linear-gradient(90deg, rgba(16, 20, 27, .96), rgba(16, 20, 27, .78));
+		}
+	}
+
+	.promo__top,
+	.promo__actions,
+	.promo__static {
+		position: relative;
+		z-index: $ui-index-2;
+	}
+
+	.promo__static {
+		display: flex;
+		align-items: center;
+		flex: 1 0 auto;
+		width: 100%;
+		margin-top: 0;
+		padding: 3rem 0 2rem;
+
+		>.container {
+			width: 100%;
+		}
+	}
+
+	.promo__offer {
+		max-width: 41rem;
+		margin: 0;
+	}
+
+	.promo__title {
+		line-height: 1.08;
+	}
+
+	.promo__subtitle {
+		max-width: 34rem;
+		margin-top: 1.5rem;
+	}
+
+	.promo__btns {
+		margin-top: 2rem;
+	}
+
+	.promo__actions {
+		order: 0;
+		width: 100%;
+		margin-top: 0;
+	}
+
+	.promo__side {
+		width: auto;
+		padding-top: 0;
+	}
+
+	.promo__controls {
+		justify-content: flex-end;
+	}
+
+	.promo__prev,
+	.promo__next {
+		background: $dark;
+		color: #fff;
+
+		&:focus-visible {
+			background: $accent;
+			outline: 2px solid #fff;
+			outline-offset: 3px;
+		}
+
+		@media (any-hover: hover) {
+			&:hover {
+				background: $accent;
+				color: #fff;
+			}
+		}
+	}
+
+	@media (min-width: $md3) {
+		min-height: clamp(44rem, 56.25vw, 60rem);
+		padding: clamp(8rem, 10vw, 10rem) 0 3rem;
+
+		.promo__slide::before {
+			background: linear-gradient(90deg, #10141b 0%, rgba(16, 20, 27, .96) 24%, rgba(16, 20, 27, .82) 45%, rgba(16, 20, 27, .3) 72%, rgba(16, 20, 27, .08) 100%);
+		}
+
+		.promo__static {
+			padding: 4rem 0 5rem;
+		}
+
+		.promo__offer {
+			width: 52%;
+		}
+
+		// Keep navigation at the lower right without shifting the offer above it.
+		.promo__actions {
+			position: absolute;
+			right: 0;
+			bottom: 3rem;
+		}
+	}
+}

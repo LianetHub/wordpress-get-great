@@ -1,6 +1,6 @@
 <?php
 $source = get_field('why_source') ?: 'global';
-$selector = ($source === 'global') ? 'option' : get_the_ID();
+$selector = ($source === 'global') ? 'option' : $block['id'];
 
 $data = [
     'show'     => get_field('why_show', $selector),
@@ -20,7 +20,7 @@ $items    = $data['items'];
 $btn_data = $data['btn_data'];
 ?>
 
-<section class="why" id="why">
+<section class="why<?php echo gg_is_exhibition_service() ? ' why--static' : ''; ?>" id="why">
     <div class="why__content">
         <div class="container">
             <div class="why__header">
@@ -51,7 +51,7 @@ $btn_data = $data['btn_data'];
                                         if ($icon_path && file_exists($icon_path) && pathinfo($icon_path, PATHINFO_EXTENSION) === 'svg'):
                                             echo file_get_contents($icon_path);
                                         else: ?>
-                                            <img src="<?php echo esc_url(is_array($icon) ? $icon['url'] : wp_get_attachment_url($icon)); ?>" alt="">
+                                            <img src="<?php echo esc_url(is_array($icon) ? $icon['url'] : wp_get_attachment_url($icon)); ?>" alt="<?php echo esc_attr($item['card_title'] ?? ''); ?>">
                                     <?php endif;
                                     endif; ?>
                                 </div>

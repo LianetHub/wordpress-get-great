@@ -216,6 +216,28 @@
                     "parent_repeater": "field_6999591b0eb01"
                 },
                 {
+                    "key": "field_ggisextra01",
+                    "label": "Дополнительная возможность",
+                    "name": "is_extra",
+                    "aria-label": "",
+                    "type": "true_false",
+                    "instructions": "Если включено, пункт показывается после основных услуг, под подписью «Дополнительные возможности для мероприятия».",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "20",
+                        "class": "",
+                        "id": ""
+                    },
+                    "message": "",
+                    "default_value": 0,
+                    "allow_in_bindings": 0,
+                    "ui_on_text": "",
+                    "ui_off_text": "",
+                    "ui": 1,
+                    "parent_repeater": "field_6999591b0eb01"
+                },
+                {
                     "key": "field_699959410eb02",
                     "label": "Название услуги",
                     "name": "service_name",
@@ -445,5 +467,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1783456129
+    "modified": 1795680001
 }

@@ -50,6 +50,16 @@ if ($items) :
                     </ol>
                     <div class="how-we-work__slider-pagination swiper-pagination"></div>
                 </div>
+                <?php
+                $btn_field = get_field('how_we_work_button', $prefix);
+                $btn_data = $btn_field['btn'] ?? ($btn_field['how_we_work_button_btn'] ?? null);
+                if (!empty($btn_data['btn_txt'])) :
+                    get_template_part('templates/components/button', null, [
+                        'data'  => $btn_data,
+                        'class' => 'how-we-work__btn',
+                    ]);
+                endif;
+                ?>
             </div>
         </div>
     </section>

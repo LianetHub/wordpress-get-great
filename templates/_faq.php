@@ -59,7 +59,7 @@ if ($show): ?>
 
                 $columns = [$left_column, $right_column];
             ?>
-                <div class="faq__content" data-spollers>
+                <div class="faq__content" data-spollers data-one-spoller>
                     <?php foreach ($columns as $column_items): ?>
                         <?php if (!empty($column_items)): ?>
                             <div class="faq__column">
@@ -80,4 +80,35 @@ if ($show): ?>
             <?php endif; ?>
         </div>
     </section>
+    <?php
+    if (!is_admin() && !empty($items)) {
+        $faq_entities = [];
+
+        foreach ($items as $item) {
+            $question = trim(wp_strip_all_tags($item['faq_question'] ?? ''));
+            $answer = trim(wp_strip_all_tags($item['faq_answer'] ?? ''));
+
+            if ($question === '' || $answer === '') {
+                continue;
+            }
+
+            $faq_entities[] = [
+                '@type' => 'Question',
+                'name' => $question,
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => $answer,
+                ],
+            ];
+        }
+
+        if ($faq_entities) {
+            echo '<script type="application/ld+json">' . wp_json_encode([
+                '@context' => 'https://schema.org',
+                '@type' => 'FAQPage',
+                'mainEntity' => $faq_entities,
+            ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>';
+        }
+    }
+    ?>
 <?php endif; ?>

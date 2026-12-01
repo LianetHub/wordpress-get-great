@@ -1,8 +1,23 @@
 <?php
 $promo_slides = get_field('promo_slides');
+$is_exhibition = gg_is_exhibition_service();
+$offer_slide = null;
+
+if (!empty($promo_slides) && is_array($promo_slides)) {
+    foreach ($promo_slides as $slide) {
+        if (!empty($slide['title']) || !empty($slide['subtitle']) || !empty($slide['btns'])) {
+            $offer_slide = $slide;
+            break;
+        }
+    }
+}
+
+$offer_title = !empty($offer_slide['title']) ? $offer_slide['title'] : get_the_title();
+$offer_subtitle = $offer_slide['subtitle'] ?? '';
+$offer_btns = $offer_slide['btns'] ?? [];
 ?>
 
-<section class="promo promo--services" id="promo">
+<section class="promo promo--services<?php echo $is_exhibition ? ' promo--exhibition' : ''; ?>" id="promo">
     <div class="promo__top">
         <div class="container">
             <?php require(TEMPLATE_PATH . '/components/breadcrumbs.php'); ?>
@@ -28,53 +43,29 @@ $promo_slides = get_field('promo_slides');
                                 <source src="<?php echo esc_url($slide_video['url']); ?>" type="video/mp4">
                             </video>
                         <?php endif; ?>
-
-                        <div class="container">
-                            <div class="promo__content">
-
-
-                                <div class="promo__offer">
-                                    <h1 class="promo__title title">
-                                        <?php echo wp_kses($slide['title'], ['br' => []]); ?>
-                                    </h1>
-
-                                    <?php if ($slide['subtitle']) : ?>
-                                        <p class="promo__subtitle"><?php echo esc_html($slide['subtitle']); ?></p>
-                                    <?php endif; ?>
-
-                                    <?php
-                                    $slide_btns = $slide['btns'];
-                                    if (!empty($slide_btns)) : ?>
-                                        <div class="promo__btns">
-                                            <?php
-                                            foreach ($slide_btns as $btn_item) :
-                                                $btn_data = $btn_item['btn'];
-                                                if (!empty($btn_data)) {
-                                                    get_template_part('templates/components/button', null, [
-                                                        'data'  => $btn_data,
-                                                        'class' => 'promo__btn',
-                                                    ]);
-                                                }
-                                            endforeach;
-                                            ?>
-                                        </div>
-                                    <?php endif; ?>
-                                </div>
-                            </div>
-                        </div>
+                        <?php if (!$is_exhibition) : ?>
+                            <div class="container"><div class="promo__content">
+                                <?php get_template_part('templates/components/service-promo-offer', null, ['offer' => $slide]); ?>
+                            </div></div>
+                        <?php endif; ?>
                     </div>
                 <?php endforeach; ?>
             <?php else : ?>
                 <div class="promo__slide swiper-slide promo__slide--default">
-                    <div class="container">
-                        <div class="promo__offer">
-                            <h1 class="promo__title title"><?php the_title(); ?></h1>
-                        </div>
-                    </div>
+                    <?php if (!$is_exhibition) : ?>
+                        <div class="container"><?php get_template_part('templates/components/service-promo-offer', null, ['offer' => ['title' => get_the_title()]]); ?></div>
+                    <?php endif; ?>
                 </div>
             <?php endif; ?>
         </div>
     </div>
+    <?php if ($is_exhibition) : ?>
+    <div class="promo__static">
+        <div class="container">
+            <?php get_template_part('templates/components/service-promo-offer', null, ['offer' => ['title' => $offer_title, 'subtitle' => $offer_subtitle, 'btns' => $offer_btns]]); ?>
+        </div>
+    </div>
+    <?php endif; ?>
     <?php if ($promo_slides && count($promo_slides) > 1) : ?>
         <div class="promo__actions">
             <div class="container">

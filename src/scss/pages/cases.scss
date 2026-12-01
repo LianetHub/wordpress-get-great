@@ -178,6 +178,21 @@
         }
     }
 
+    &__info {
+        position: static;
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 0.15rem;
+        color: $accent;
+        font-size: 1.125rem;
+        width: 1.125rem;
+        height: 1.125rem;
+        line-height: 1;
+        pointer-events: none;
+    }
+
     // .case-card__content
     &__content {
         position: absolute;
@@ -235,6 +250,9 @@
 
     // .case-card__name
     &__name {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.35rem;
         font-weight: 500;
         line-height: 120%;
         font-size: 1.125rem;
@@ -244,6 +262,10 @@
             letter-spacing: -0.0125rem;
             font-size: 1.25rem;
         }
+    }
+
+    &__name-text {
+        min-width: 0;
     }
 
     // .case-card__more

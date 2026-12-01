@@ -153,7 +153,7 @@ $privacy_policy = get_field('privacy_policy', 'option');
             </label>
             <label class="contacts__form-field form__field">
                 <span class="form__field-label">Ваш проект</span>
-                <textarea name="message" class="form__control" placeholder="Опишите кратко, какой вопрос вы бы хотели обсудить..."></textarea>
+                <textarea name="message" class="form__control" placeholder="<?php echo esc_attr(gg_is_exhibition_service() ? 'Если уже известно, укажите выставку, город, площадь стенда и сроки монтажа.' : 'Опишите кратко, какой вопрос вы бы хотели обсудить...'); ?>"></textarea>
             </label>
             <div class="form__file">
                 <label class="form__file-field">

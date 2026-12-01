@@ -605,7 +605,7 @@ body {
 		}
 
 		@media (any-hover: hover) {
-			&:hover {
+			.why:not(.why--static) &:hover {
 				background-color: #181d27;
 				color: #fff;
 

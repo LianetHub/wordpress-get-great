@@ -33,7 +33,8 @@ $logo = get_field('logo', 'option');
 
         <span class="case-card__footer">
             <span class="case-card__name">
-                <?php the_title(); ?>
+                <span class="case-card__name-text"><?php the_title(); ?></span>
+                <svg class="case-card__info" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/></svg>
             </span>
 
             <?php if ($client_name): ?>
