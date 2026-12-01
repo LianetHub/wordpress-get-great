@@ -46,9 +46,9 @@
                         <?php
                         $extension = pathinfo($ic, PATHINFO_EXTENSION);
                         if ($extension === 'svg') {
-                            echo get_processed_svg($ic, $icon_color);
+                            echo get_processed_svg($ic, $icon_color, $title ?: 'Иконка');
                         } else {
-                            echo '<img src="' . esc_url($ic) . '" alt="">';
+                            echo '<img src="' . esc_url($ic) . '" alt="' . esc_attr(gg_img_alt(null, $title ?: 'Иконка')) . '">';
                         }
                         ?>
                     </div>

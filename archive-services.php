@@ -35,7 +35,9 @@ $services_desc = get_field('services_description', $donor_id);
 
                                 <?php if ($image_id): ?>
                                     <span class="service-card__image">
-                                        <?php echo wp_get_attachment_image($image_id, 'full'); ?>
+                                        <?php echo wp_get_attachment_image($image_id, 'full', false, [
+                                            'alt' => gg_img_alt($image_id, get_the_title()),
+                                        ]); ?>
                                     </span>
                                 <?php endif; ?>
 

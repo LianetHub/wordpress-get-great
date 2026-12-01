@@ -66,6 +66,7 @@ $instance_id = wp_unique_id('services-');
                 'text'     => $item['project_text'],
                 'btn_data' => $item['project_button'] ?? [],
                 'img'      => $img_url,
+                'image'    => is_array($img) ? $img : null,
             ]
         ];
     }
@@ -167,7 +168,7 @@ $instance_id = wp_unique_id('services-');
                             <div id="<?php echo esc_attr($item['id']); ?>" class="services__project <?php echo $item['active']; ?><?php echo empty($proj['img']) ? ' services__project--text' : ''; ?>" data-project-target="<?php echo $item['id']; ?>">
                                 <?php if (!empty($proj['img'])): ?>
                                     <span class="services__project-image">
-                                        <img src="<?php echo esc_url($proj['img']); ?>" alt="<?php echo esc_attr($proj['title'] ?? ''); ?>">
+                                        <img src="<?php echo esc_url($proj['img']); ?>" alt="<?php echo esc_attr(gg_img_alt($proj['image'] ?? null, ($proj['title'] ?? '') ?: ($item['name'] ?? ''))); ?>">
                                     </span>
                                 <?php endif; ?>
 

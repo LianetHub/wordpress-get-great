@@ -99,7 +99,7 @@ if ($section_bg) {
                                             target="_blank"
                                             rel="nofollow">
                                             <?php if ($icon): ?>
-                                                <img src="<?php echo esc_url($icon['url']); ?>" alt="<?php echo esc_attr($icon['alt']); ?>">
+                                                <img src="<?php echo esc_url($icon['url']); ?>" alt="<?php echo esc_attr(gg_social_alt($icon, $link)); ?>">
                                             <?php endif; ?>
                                         </a>
                                     <?php endwhile; ?>

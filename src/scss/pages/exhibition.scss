@@ -1,6 +1,21 @@
 @use "mixins" as *;
 @use "variables" as *;
 
+.special-offer__brief-link {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+	text-decoration-thickness: 1px;
+	&:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+}
+
+.special-offer__brief-mobile {
+	margin-top: 1rem;
+	font-size: 1rem;
+	line-height: 1.5;
+	@media (min-width: $md5) { display: none; }
+}
+
 // Exhibition page variations use the existing type, spacing and corner shapes.
 .service-intro {
 	&__layout {

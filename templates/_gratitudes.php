@@ -50,7 +50,7 @@ $count = count($gallery);
                                 data-fancybox="gratitudes-gallery"
                                 class="gratitudes__slide swiper-slide">
                                 <img src="<?php echo esc_url($image['url']); ?>"
-                                    alt="<?php echo esc_attr($image['alt']); ?>">
+                                    alt="<?php echo esc_attr(gg_img_alt($image, 'Благодарственное письмо')); ?>">
                             </a>
                         <?php endforeach; ?>
                     </div>

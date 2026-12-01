@@ -20,7 +20,7 @@ if ($is_error_404) {
                     <a href="<?php echo esc_url(home_url('/')); ?>" class="footer__logo">
                         <img
                             src="<?php echo esc_url($logo['url']); ?>"
-                            alt="<?php echo esc_attr($logo['alt']) ?: 'Логотип '; ?>">
+                            alt="<?php echo esc_attr(gg_img_alt($logo, get_bloginfo('name'))); ?>">
                     </a>
                     <?php if ($requisites): ?>
                         <div class="footer__reqs">
@@ -45,7 +45,7 @@ if ($is_error_404) {
                                 target="_blank"
                                 rel="nofollow">
                                 <?php if ($icon): ?>
-                                    <img src="<?php echo esc_url($icon['url']); ?>" alt="<?php echo esc_attr($icon['alt']); ?>">
+                                    <img src="<?php echo esc_url($icon['url']); ?>" alt="<?php echo esc_attr(gg_social_alt($icon, $link)); ?>">
                                 <?php endif; ?>
                             </a>
                         <?php endwhile; ?>

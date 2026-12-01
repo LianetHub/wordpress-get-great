@@ -507,14 +507,126 @@ function get_contrast_color($hexcolor)
 	return ($yiq >= 128) ? '#000000' : '#ffffff';
 }
 
-function get_processed_svg($url, $new_color)
+function gg_img_alt($image, $fallback = '')
+{
+	$alt = '';
+	$id  = 0;
+
+	if (is_array($image)) {
+		$alt = trim((string) ($image['alt'] ?? ''));
+		$id  = (int) ($image['ID'] ?? $image['id'] ?? 0);
+	} elseif (is_numeric($image)) {
+		$id = (int) $image;
+	}
+
+	if ($alt === '' && $id) {
+		$alt = trim((string) get_post_meta($id, '_wp_attachment_image_alt', true));
+	}
+
+	if ($alt === '') {
+		$alt = trim(wp_strip_all_tags((string) $fallback));
+	}
+
+	return $alt;
+}
+
+function gg_social_alt($icon, $link = '')
+{
+	$alt = gg_img_alt($icon, '');
+	if ($alt !== '') {
+		return $alt;
+	}
+
+	$host = '';
+	if ($link) {
+		$host = strtolower((string) wp_parse_url($link, PHP_URL_HOST));
+		$host = preg_replace('/^www\./', '', $host);
+	}
+
+	$networks = [
+		't.me'              => 'Telegram',
+		'telegram.me'       => 'Telegram',
+		'telegram.org'      => 'Telegram',
+		'vk.com'            => 'ВКонтакте',
+		'vk.ru'             => 'ВКонтакте',
+		'wa.me'             => 'WhatsApp',
+		'whatsapp.com'      => 'WhatsApp',
+		'ok.ru'             => 'Одноклассники',
+		'facebook.com'      => 'Facebook',
+		'fb.com'            => 'Facebook',
+		'instagram.com'     => 'Instagram',
+		'youtube.com'       => 'YouTube',
+		'youtu.be'          => 'YouTube',
+		'dzen.ru'           => 'Дзен',
+		'zen.yandex.ru'     => 'Дзен',
+		'max.ru'            => 'MAX',
+		'pinterest.com'     => 'Pinterest',
+		'pin.it'            => 'Pinterest',
+		'tiktok.com'        => 'TikTok',
+		'linkedin.com'      => 'LinkedIn',
+		'twitter.com'       => 'X',
+		'x.com'             => 'X',
+	];
+
+	if ($host) {
+		foreach ($networks as $domain => $name) {
+			if ($host === $domain || str_ends_with($host, '.' . $domain)) {
+				return $name;
+			}
+		}
+	}
+
+	$url = '';
+	if (is_array($icon)) {
+		$url = (string) ($icon['url'] ?? '');
+	} elseif (is_string($icon)) {
+		$url = $icon;
+	}
+
+	$filename = pathinfo((string) parse_url($url, PHP_URL_PATH), PATHINFO_FILENAME);
+	$filename = trim(str_replace(['-', '_'], ' ', $filename));
+
+	return $filename !== '' ? $filename : 'Соцсеть';
+}
+
+add_filter('wp_get_attachment_image_attributes', function ($attr, $attachment) {
+	if (trim((string) ($attr['alt'] ?? '')) !== '') {
+		return $attr;
+	}
+
+	$attr['alt'] = gg_img_alt($attachment->ID, get_the_title());
+
+	return $attr;
+}, 10, 2);
+
+add_filter('wp_content_img_tag', function ($html, $context, $attachment_id) {
+	if (preg_match('/\balt=(["\'])(.*?)\1/is', $html, $matches) && trim($matches[2]) !== '') {
+		return $html;
+	}
+
+	$alt = gg_img_alt($attachment_id, get_the_title());
+	if ($alt === '') {
+		return $html;
+	}
+
+	$alt_attr = 'alt="' . esc_attr($alt) . '"';
+
+	if (preg_match('/\balt=/i', $html)) {
+		return preg_replace('/\balt=(["\']).*?\1/is', $alt_attr, $html, 1);
+	}
+
+	return preg_replace('/<img\b/i', '<img ' . $alt_attr, $html, 1);
+}, 10, 3);
+
+function get_processed_svg($url, $new_color, $fallback_alt = '')
 {
 	if (!$url) return '';
 
 	$path = str_replace(site_url('/'), ABSPATH, $url);
 
 	if (!file_exists($path)) {
-		return '<img src="' . esc_url($url) . '" alt="">';
+		$alt = gg_img_alt(null, $fallback_alt !== '' ? $fallback_alt : 'Иконка');
+		return '<img src="' . esc_url($url) . '" alt="' . esc_attr($alt) . '">';
 	}
 
 	$svg_code = file_get_contents($path);

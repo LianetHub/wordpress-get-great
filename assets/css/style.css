@@ -6661,6 +6661,24 @@ body {
           transform: rotate(5deg);
 }
 
+.special-offer__brief-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+.special-offer__brief-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.special-offer__brief-mobile {
+  margin-top: 1rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
 .service-intro__layout {
   display: -ms-grid;
   display: grid;
@@ -7297,6 +7315,10 @@ body {
     gap: 1rem;
     padding: 1rem;
     padding-right: 14.7058823529%;
+  }
+
+  .special-offer__brief-mobile {
+    display: none;
   }
 
   .service-intro__cards {

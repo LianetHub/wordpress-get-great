@@ -39,12 +39,13 @@ $is_service = (get_post_type() === 'services');
                             <?php $i = 0;
                             while (have_rows('about_tabs', $prefix)): the_row();
                                 $img = get_sub_field('tab_image');
+                                $tab_name = get_sub_field('tab_name');
                             ?>
                                 <div class="about__image <?php echo ($i === 0) ? 'active' : ''; ?>">
                                     <?php if ($img): ?>
                                         <img src="<?php echo esc_url($img['url']); ?>"
                                             class="cover-image"
-                                            alt="<?php echo esc_attr($img['alt']); ?>">
+                                            alt="<?php echo esc_attr(gg_img_alt($img, $tab_name ?: $title)); ?>">
                                     <?php endif; ?>
                                 </div>
                             <?php $i++;

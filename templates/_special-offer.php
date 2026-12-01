@@ -56,7 +56,9 @@ $image    = get_field('special_offer_image', $prefix);
                                                     if ($ext === 'svg') {
                                                         echo file_get_contents($icon_path);
                                                     } else {
-                                                        echo wp_get_attachment_image($icon_id, 'full');
+                                                        echo wp_get_attachment_image($icon_id, 'full', false, [
+                                                            'alt' => gg_img_alt($card_icon, $card_text ?: 'Иконка'),
+                                                        ]);
                                                     }
                                                 }
                                                 ?>
@@ -86,7 +88,7 @@ $image    = get_field('special_offer_image', $prefix);
 
                 <?php if ($image): ?>
                     <div class="special-offer__image" data-animate="bottom">
-                        <img src="<?php echo esc_url($image['url']); ?>" alt="<?php echo esc_attr($image['alt']); ?>">
+                        <img src="<?php echo esc_url($image['url']); ?>" alt="<?php echo esc_attr(gg_img_alt($image, $title ?: 'Спецпредложение')); ?>">
                     </div>
                 <?php endif; ?>
             </div>

@@ -5,12 +5,15 @@ if ($gutten_blockquote) : ?>
         <blockquote class="article__blockquote-text">«<?php echo $gutten_blockquote; ?>»</blockquote>
 
         <div class="article__author">
-            <?php $gutten_blockquote_author_img = get_field('gutten_blockquote_author_img'); ?>
+            <?php
+            $gutten_blockquote_author_img = get_field('gutten_blockquote_author_img');
+            $gutten_blockquote_author_name = get_field('gutten_blockquote_author_name');
+            ?>
             <?php if ($gutten_blockquote_author_img): ?>
                 <div class="article__author-thumb">
                     <img
                         src="<?php echo esc_url($gutten_blockquote_author_img['url']); ?>"
-                        alt="<?php echo esc_attr($gutten_blockquote_author_img['alt']); ?>"
+                        alt="<?php echo esc_attr(gg_img_alt($gutten_blockquote_author_img, $gutten_blockquote_author_name ?: 'Автор')); ?>"
                         class="cover-image">
                 </div>
             <?php endif; ?>

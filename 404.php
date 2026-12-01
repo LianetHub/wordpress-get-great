@@ -21,7 +21,7 @@ $marquee_text = get_field('marquee_404', $option_page) ?: "Идёт застро
         <div class="error__content">
             <?php if ($image_404): ?>
                 <div class="error__image">
-                    <img src="<?php echo esc_url($image_404['url']); ?>" alt="<?php echo esc_attr($image_404['alt']); ?>">
+                    <img src="<?php echo esc_url($image_404['url']); ?>" alt="<?php echo esc_attr(gg_img_alt($image_404, $title_404 ?: 'Страница не найдена')); ?>">
                 </div>
             <?php endif; ?>
 

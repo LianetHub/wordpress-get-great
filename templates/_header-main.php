@@ -11,7 +11,7 @@ $email = get_field('email', 'option');
         <span class="header__logo-icon">
             <img
                 src="<?php echo esc_url($logo['url']); ?>"
-                alt="<?php echo esc_attr($logo['alt']) ?: 'Логотип '; ?>">
+                alt="<?php echo esc_attr(gg_img_alt($logo, get_bloginfo('name'))); ?>">
         </span>
         <?php if ($logo_descriptor): ?>
             <span class="header__logo-descriptor">
@@ -24,7 +24,7 @@ $email = get_field('email', 'option');
             <a href="<?php echo esc_url(home_url('/')); ?>" class="menu__logo">
                 <img
                     src="<?php echo esc_url($logo['url']); ?>"
-                    alt="<?php echo esc_attr($logo['alt']) ?: 'Логотип '; ?>">
+                    alt="<?php echo esc_attr(gg_img_alt($logo, get_bloginfo('name'))); ?>">
             </a>
         </div>
         <nav aria-label="Меню" class="menu__body">
@@ -71,7 +71,7 @@ $email = get_field('email', 'option');
                                 target="_blank"
                                 rel="nofollow">
                                 <?php if ($icon): ?>
-                                    <img src="<?php echo esc_url($icon['url']); ?>" alt="<?php echo esc_attr($icon['alt']); ?>">
+                                    <img src="<?php echo esc_url($icon['url']); ?>" alt="<?php echo esc_attr(gg_social_alt($icon, $link)); ?>">
                                 <?php endif; ?>
                             </a>
                         <?php endwhile; ?>
@@ -110,7 +110,7 @@ $email = get_field('email', 'option');
                     target="_blank"
                     rel="nofollow">
                     <?php if ($icon): ?>
-                        <img src="<?php echo esc_url($icon['url']); ?>" alt="<?php echo esc_attr($icon['alt']); ?>">
+                        <img src="<?php echo esc_url($icon['url']); ?>" alt="<?php echo esc_attr(gg_social_alt($icon, $link)); ?>">
                     <?php endif; ?>
                 </a>
             <?php endwhile; ?>

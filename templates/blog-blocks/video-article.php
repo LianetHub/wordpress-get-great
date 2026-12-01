@@ -14,7 +14,9 @@ if ($video_type === 'file' || $video_type === true) {
 
 $has_poster = (!empty($poster) && is_array($poster) && !empty($poster['url']));
 $poster_url = $has_poster ? $poster['url'] : get_template_directory_uri() . '/assets/img/logo.svg';
-$poster_alt = $has_poster ? ($poster['alt'] ?? '') : '';
+$poster_alt = $has_poster
+    ? gg_img_alt($poster, get_the_title() ?: 'Видео')
+    : get_bloginfo('name');
 
 $wrapper_classes = ['video-modal-block', 'icon-play'];
 if (!$has_poster) {

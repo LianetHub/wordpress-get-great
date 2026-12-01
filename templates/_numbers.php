@@ -40,7 +40,7 @@ if ($slides || $items) :
                         <div class="numbers__slide swiper-slide">
                             <img
                                 src="<?php echo esc_url($slide['url']); ?>"
-                                alt="<?php echo esc_attr($slide['alt']); ?>"
+                                alt="<?php echo esc_attr(gg_img_alt($slide, $title ?: 'Фото')); ?>"
                                 class="cover-image">
                         </div>
                     <?php endforeach; ?>

@@ -39,7 +39,10 @@ $post_id = $data['post_id'];
             <?php if ($data['right']): ?>
                 <?php echo $data['right']; ?>
             <?php else: ?>
-                <?php echo get_the_post_thumbnail($post_id, 'full', ['class' => 'cover-image']); ?>
+                <?php echo get_the_post_thumbnail($post_id, 'full', [
+                    'class' => 'cover-image',
+                    'alt'   => gg_img_alt(get_post_thumbnail_id($post_id), get_the_title($post_id)),
+                ]); ?>
             <?php endif; ?>
         </div>
     </div>

@@ -64,7 +64,7 @@ if (get_field('show_pres', 'option')):
 
                     <?php if ($image): ?>
                         <div class="presentation__image">
-                            <img src="<?php echo esc_url($image['url']); ?>" alt="<?php echo esc_attr($image['alt']); ?>">
+                            <img src="<?php echo esc_url($image['url']); ?>" alt="<?php echo esc_attr(gg_img_alt($image, $title ?: 'Презентация')); ?>">
                         </div>
                     <?php endif; ?>
                 </div>

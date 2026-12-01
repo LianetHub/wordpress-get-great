@@ -49,11 +49,14 @@
 
                             <span class="<?php echo $card_image_class; ?>">
                                 <?php if ($has_thumb) : ?>
-                                    <?php the_post_thumbnail('full', ['class' => 'cover-image']); ?>
+                                    <?php the_post_thumbnail('full', [
+                                        'class' => 'cover-image',
+                                        'alt'   => gg_img_alt(get_post_thumbnail_id(), get_the_title()),
+                                    ]); ?>
                                 <?php elseif ($placeholder_logo) : ?>
                                     <img src="<?php echo esc_url($placeholder_logo['url']); ?>"
                                         class="placeholder-logo"
-                                        alt="<?php echo esc_attr($placeholder_logo['alt'] ?: get_bloginfo('name')); ?>">
+                                        alt="<?php echo esc_attr(gg_img_alt($placeholder_logo, get_bloginfo('name'))); ?>">
                                 <?php endif; ?>
                             </span>
 

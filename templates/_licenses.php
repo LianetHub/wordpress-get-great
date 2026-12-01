@@ -55,11 +55,11 @@ if ($items) :
                             <?php if ($name) : ?>
                                 <div class="licenses__item-image">
                                     <img src="<?php echo esc_url($image['url']); ?>"
-                                        alt="<?php echo esc_attr($image['alt'] ?: $name); ?>">
+                                        alt="<?php echo esc_attr(gg_img_alt($image, $name)); ?>">
                                 </div>
                             <?php else : ?>
                                 <img src="<?php echo esc_url($image['url']); ?>"
-                                    alt="<?php echo esc_attr($image['alt'] ?: ''); ?>">
+                                    alt="<?php echo esc_attr(gg_img_alt($image, $title ?: 'Сертификат')); ?>">
                             <?php endif; ?>
                         <?php endif; ?>
 
