@@ -159,6 +159,7 @@ if ($is_single_video_mode && !empty($promo_slides)) {
                     <?php get_template_part('templates/components/smart-captcha'); ?>
                     <div class="promo__form-footer">
                         <button type="submit" class="form__btn btn btn-primary btn-sm"><?php echo esc_html($promo_form_btn); ?></button>
+                        <p class="form__note">Время ответа менеджера 10 минут</p>
                         <?php if ($privacy_txt): ?>
                             <div class="form__policy">
                                 <?php echo wp_kses_post($privacy_txt) ?>

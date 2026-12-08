@@ -45,11 +45,17 @@ $count = count($gallery);
                 </div>
                 <div class="gratitudes__slider swiper" data-animate="bottom">
                     <div class="swiper-wrapper">
-                        <?php foreach ($gallery as $image): ?>
-                            <a href="<?php echo esc_url($image['url']); ?>"
+                        <?php foreach ($gallery as $image):
+                            $image_url = $image['url'];
+                            $image_path = get_attached_file((int) ($image['ID'] ?? $image['id'] ?? 0));
+                            if ($image_path && is_file($image_path)) {
+                                $image_url = add_query_arg('v', (string) filemtime($image_path), $image_url);
+                            }
+                            ?>
+                            <a href="<?php echo esc_url($image_url); ?>"
                                 data-fancybox="gratitudes-gallery"
                                 class="gratitudes__slide swiper-slide">
-                                <img src="<?php echo esc_url($image['url']); ?>"
+                                <img src="<?php echo esc_url($image_url); ?>"
                                     alt="<?php echo esc_attr(gg_img_alt($image, 'Благодарственное письмо')); ?>">
                             </a>
                         <?php endforeach; ?>

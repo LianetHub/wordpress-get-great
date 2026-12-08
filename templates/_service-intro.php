@@ -50,6 +50,7 @@ $anchor_icons = [
     'portfolio' => 'grid',
     'services' => 'list',
     'how-we-work' => 'steps',
+    'key-advantages' => 'shield',
     'licenses' => 'pin',
     'faq' => 'faq',
 ];

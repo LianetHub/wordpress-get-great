@@ -431,6 +431,16 @@
 		}
 	}
 
+	&__image-link {
+		display: block;
+		cursor: zoom-in;
+
+		img {
+			display: block;
+			height: auto;
+		}
+	}
+
 	// .article__slide
 	&__slide {
 		min-height: 15.625rem;

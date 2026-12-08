@@ -24,7 +24,7 @@ function theme_enqueue_styles()
 	wp_enqueue_style('swiper', get_template_directory_uri() . '/assets/css/libs/swiper-bundle.min.css');
 	wp_enqueue_style('fancybox', get_template_directory_uri() . '/assets/css/libs/fancybox.css');
 	wp_enqueue_style('reset', get_template_directory_uri() . '/assets/css/reset.min.css');
-	wp_enqueue_style('main-style', get_template_directory_uri() . '/assets/css/style.min.css', [], '1.0.10');
+	wp_enqueue_style('main-style', get_template_directory_uri() . '/assets/css/style.min.css', [], (string) filemtime(get_template_directory() . '/assets/css/style.min.css'));
 }
 add_action('wp_enqueue_scripts', 'theme_enqueue_styles');
 
@@ -56,7 +56,7 @@ function theme_enqueue_scripts()
 		$app_deps[] = 'yandex-smartcaptcha';
 	}
 
-	wp_enqueue_script('app-js', get_template_directory_uri() . '/assets/js/app.min.js', $app_deps, '1.0.8', true);
+	wp_enqueue_script('app-js', get_template_directory_uri() . '/assets/js/app.min.js', $app_deps, (string) filemtime(get_template_directory() . '/assets/js/app.min.js'), true);
 
 	wp_localize_script('app-js', 'great_ajax', [
 		'url' => admin_url('admin-ajax.php'),
@@ -727,6 +727,15 @@ function load_case_popup_callback()
 
 		if ($block['blockName'] === 'acf/client-desc') {
 			$client_name = isset($block['attrs']['data']['client_name']) ? $block['attrs']['data']['client_name'] : '';
+		}
+
+		// The AJAX preview uses a static photo column; include images from article sliders too.
+		if ($block['blockName'] === 'acf/slider-article') {
+			foreach ((array) ($block['attrs']['data']['slider_images'] ?? []) as $image_id) {
+				$image = wp_get_attachment_image((int) $image_id, 'large', false, ['loading' => 'lazy']);
+				if ($image) $right_column_html .= '<figure class="wp-block-image">' . $image . '</figure>';
+			}
+			continue;
 		}
 
 		$rendered_block = render_block($block);

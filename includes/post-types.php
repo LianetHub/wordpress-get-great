@@ -68,6 +68,11 @@ function register_custom_entities()
     ]);
 }
 
+// Reuse the site's existing labels for portfolio projects as well as articles.
+add_action('init', static function () {
+    register_taxonomy_for_object_type('post_tag', 'portfolio');
+}, 20);
+
 add_filter('post_type_link', 'custom_taxonomy_permalinks', 10, 2);
 function custom_taxonomy_permalinks($post_link, $post)
 {

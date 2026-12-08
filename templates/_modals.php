@@ -74,6 +74,7 @@ $privacy_policy = get_field('privacy_policy', 'option');
                 <button type="submit" class="form__btn btn btn-primary btn-sm">
                     <?php echo esc_html($callback_form_btn) ?>
                 </button>
+                <p class="form__note">Время ответа менеджера 10 минут</p>
                 <div class="form__policy">
                     <?php echo wp_kses_post($privacy_txt) ?>
                 </div>
@@ -117,6 +118,7 @@ $privacy_policy = get_field('privacy_policy', 'option');
                 <button type="submit" class="form__btn btn btn-primary btn-sm">
                     <?php echo esc_html($download_form_btn) ?>
                 </button>
+                <p class="form__note">Время ответа менеджера 10 минут</p>
                 <div class="form__policy">
                     <?php echo wp_kses_post($privacy_txt) ?>
                 </div>
@@ -166,6 +168,7 @@ $privacy_policy = get_field('privacy_policy', 'option');
                 <button type="submit" class="form__btn btn btn-primary btn-sm">
                     <?php echo esc_html($discuss_form_btn) ?>
                 </button>
+                <p class="form__note">Время ответа менеджера 10 минут</p>
                 <div class="form__policy">
                     <?php echo wp_kses_post($privacy_txt) ?>
                 </div>
@@ -215,6 +218,7 @@ $privacy_policy = get_field('privacy_policy', 'option');
                 <button type="submit" class="form__btn btn btn-primary btn-sm">
                     <?php echo esc_html($visualization_form_btn) ?>
                 </button>
+                <p class="form__note">Время ответа менеджера 10 минут</p>
                 <div class="form__policy">
                     <?php echo wp_kses_post($privacy_txt) ?>
                 </div>

@@ -43,6 +43,11 @@ require_once(get_template_directory() . '/templates/_hero.php');
                         <?php
                         $current_id = get_the_ID();
                         $terms = get_the_terms($current_id, 'portfolio_cat');
+                        $selected_cases = array_values(array_filter(array_map('intval',
+                            (array) (get_field('related_cases', $current_id) ?: [])
+                        ), static function ($id) use ($current_id) {
+                            return $id > 0 && $id !== $current_id && get_post_type($id) === 'portfolio' && get_post_status($id) === 'publish';
+                        }));
 
                         $args = [
                             'post_type'      => 'portfolio',
@@ -52,7 +57,10 @@ require_once(get_template_directory() . '/templates/_hero.php');
                         ];
 
 
-                        if ($terms && !is_wp_error($terms)) {
+                        if ($selected_cases) {
+                            $args['post__in'] = $selected_cases;
+                            $args['orderby'] = 'post__in';
+                        } elseif ($terms && !is_wp_error($terms)) {
                             $term_ids = wp_list_pluck($terms, 'term_id');
                             $args['tax_query'] = [
                                 [

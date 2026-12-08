@@ -1,0 +1,23 @@
+{
+    "key": "group_gg_related_cases",
+    "title": "Кейс — похожие проекты",
+    "fields": [{
+        "key": "field_gg_related_cases",
+        "label": "Другие кейсы",
+        "name": "related_cases",
+        "type": "relationship",
+        "instructions": "Выберите до четырёх опубликованных кейсов. Порядок можно изменить перетаскиванием. Если список пуст, выводятся проекты из той же категории.",
+        "post_type": ["portfolio"],
+        "post_status": ["publish"],
+        "filters": ["search", "taxonomy"],
+        "return_format": "id",
+        "max": 4,
+        "min": 0,
+        "elements": ["featured_image"]
+    }],
+    "location": [[{"param": "post_type", "operator": "==", "value": "portfolio"}]],
+    "position": "normal",
+    "style": "default",
+    "active": true,
+    "modified": 1796734800
+}

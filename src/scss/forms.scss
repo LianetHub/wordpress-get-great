@@ -212,6 +212,20 @@
 		width: 100%;
 	}
 
+	// .form__note
+	&__note {
+		margin: 0;
+		font-size: rem(13);
+		line-height: 140%;
+		font-weight: 600;
+		color: $accent;
+		text-align: center;
+
+		@media (min-width: $md5) {
+			font-size: 0.875rem;
+		}
+	}
+
 	// .form__policy
 	&__policy {
 		font-size: rem(12);

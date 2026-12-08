@@ -694,8 +694,10 @@ $(function () {
 
     $('.article__slider').each(function () {
         const $this = $(this);
-        new Swiper(this, {
+        const autoHeight = $this.hasClass('article__slider--contain');
+        const slider = new Swiper(this, {
             loop: true,
+            autoHeight,
             navigation: {
                 nextEl: $this.find('.article__next')[0],
                 prevEl: $this.find('.article__prev')[0],
@@ -706,6 +708,15 @@ $(function () {
             },
             slidesPerView: 1,
         });
+        if (autoHeight) {
+            $this.find('img').each(function () {
+                if (!this.complete) {
+                    this.addEventListener('load', () => {
+                        if (!slider.destroyed) slider.updateAutoHeight();
+                    }, { once: true });
+                }
+            });
+        }
     });
 
     if ($('.articles__slider').length) {
