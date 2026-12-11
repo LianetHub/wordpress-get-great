@@ -326,7 +326,9 @@ body {
 	}
 
 	& p,
-	& ul:not([class]) {
+	& ul:not([class]),
+	& ol:not([class]),
+	& ol.wp-block-list {
 		font-size: 1rem;
 		line-height: 150%;
 
@@ -440,6 +442,44 @@ body {
 			&::marker {
 				font-size: 0.8em;
 			}
+		}
+	}
+}
+
+.article-text ol:not(.case-block__list),
+.typography-block ol:not(.case-block__list) {
+	list-style-position: outside;
+	padding-inline-start: 1.8em;
+	margin: 0 0 1.5em;
+
+	@media screen and (max-width: $md4) {
+		margin-bottom: 1.2em;
+	}
+
+	&:last-child {
+		margin-bottom: 0;
+	}
+
+	&:not([type]) {
+		list-style-type: decimal;
+	}
+
+	> li {
+		padding-inline-start: 0.35em;
+
+		&::marker {
+			color: $accent;
+			font-weight: 600;
+		}
+
+		& + li {
+			margin-top: 0.65em;
+		}
+
+		> ul,
+		> ol {
+			margin-top: 0.75em;
+			margin-bottom: 0;
 		}
 	}
 }

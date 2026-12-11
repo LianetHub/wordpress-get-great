@@ -37,9 +37,13 @@ section {
 
 ol,
 ul {
-	list-style: none;
 	padding: 0;
 	margin: 0;
+}
+
+ol:not([type]),
+ul {
+	list-style: none;
 }
 
 img {

@@ -1171,8 +1171,7 @@
 		}
 	}
 
-	ul,
-	ol {
+	ul {
 		&:not(.case-block__list) {
 
 			margin: 0 0 1.5em;
@@ -1185,7 +1184,7 @@
 				margin-bottom: 0;
 			}
 
-			li {
+			> li {
 				position: relative;
 				padding-left: 2.2rem;
 
@@ -1201,7 +1200,7 @@
 
 	ul {
 		&:not(.case-block__list) {
-			li {
+			> li {
 				&::before {
 					width: 4px;
 					height: 4px;
@@ -1210,16 +1209,6 @@
 					border-radius: 50%;
 				}
 			}
-		}
-	}
-
-	ol {
-		counter-reset: i;
-
-		li::before {
-			counter-increment: i;
-			content: counter(i) ".";
-			top: 0;
 		}
 	}
 

@@ -11,16 +11,16 @@
 @font-face {
   font-family: "Gilroy";
   font-display: swap;
-  src: url("../fonts/Gilroy-Regular.woff2") format("woff2"), url("../fonts/Gilroy-Regular.woff") format("woff");
-  font-weight: 400;
+  src: url("../fonts/Gilroy-SemiBold.woff2") format("woff2"), url("../fonts/Gilroy-SemiBold.woff") format("woff");
+  font-weight: 600;
   font-style: normal;
 }
 
 @font-face {
   font-family: "Gilroy";
   font-display: swap;
-  src: url("../fonts/Gilroy-SemiBold.woff2") format("woff2"), url("../fonts/Gilroy-SemiBold.woff") format("woff");
-  font-weight: 600;
+  src: url("../fonts/Gilroy-Regular.woff2") format("woff2"), url("../fonts/Gilroy-Regular.woff") format("woff");
+  font-weight: 400;
   font-style: normal;
 }
 
@@ -2473,13 +2473,17 @@ body {
 }
 
 .article-text p,
-.article-text ul:not([class]) {
+.article-text ul:not([class]),
+.article-text ol:not([class]),
+.article-text ol.wp-block-list {
   font-size: 1rem;
   line-height: 150%;
 }
 
 .article-text p:not(:last-child),
-.article-text ul:not([class]):not(:last-child) {
+.article-text ul:not([class]):not(:last-child),
+.article-text ol:not([class]):not(:last-child),
+.article-text ol.wp-block-list:not(:last-child) {
   margin-bottom: 0.75rem;
 }
 
@@ -2573,6 +2577,49 @@ body {
 
 .article-text ul:not([class]) li::marker {
   font-size: 0.8em;
+}
+
+.article-text ol:not(.case-block__list),
+.typography-block ol:not(.case-block__list) {
+  list-style-position: outside;
+  -webkit-padding-start: 1.8em;
+          padding-inline-start: 1.8em;
+  margin: 0 0 1.5em;
+}
+
+.article-text ol:not(.case-block__list):last-child,
+.typography-block ol:not(.case-block__list):last-child {
+  margin-bottom: 0;
+}
+
+.article-text ol:not(.case-block__list):not([type]),
+.typography-block ol:not(.case-block__list):not([type]) {
+  list-style-type: decimal;
+}
+
+.article-text ol:not(.case-block__list) > li,
+.typography-block ol:not(.case-block__list) > li {
+  -webkit-padding-start: 0.35em;
+          padding-inline-start: 0.35em;
+}
+
+.article-text ol:not(.case-block__list) > li::marker,
+.typography-block ol:not(.case-block__list) > li::marker {
+  color: #ff4405;
+  font-weight: 600;
+}
+
+.article-text ol:not(.case-block__list) > li + li,
+.typography-block ol:not(.case-block__list) > li + li {
+  margin-top: 0.65em;
+}
+
+.article-text ol:not(.case-block__list) > li > ul,
+.article-text ol:not(.case-block__list) > li > ol,
+.typography-block ol:not(.case-block__list) > li > ul,
+.typography-block ol:not(.case-block__list) > li > ol {
+  margin-top: 0.75em;
+  margin-bottom: 0;
 }
 
 .mission__content {
@@ -5109,46 +5156,32 @@ body {
   margin-bottom: 1rem;
 }
 
-.typography-block ul:not(.case-block__list),
-.typography-block ol:not(.case-block__list) {
+.typography-block ul:not(.case-block__list) {
   margin: 0 0 1.5em;
 }
 
-.typography-block ul:not(.case-block__list):last-child,
-.typography-block ol:not(.case-block__list):last-child {
+.typography-block ul:not(.case-block__list):last-child {
   margin-bottom: 0;
 }
 
-.typography-block ul:not(.case-block__list) li,
-.typography-block ol:not(.case-block__list) li {
+.typography-block ul:not(.case-block__list) > li {
   position: relative;
   padding-left: 2.2rem;
 }
 
-.typography-block ul:not(.case-block__list) li::before,
-.typography-block ol:not(.case-block__list) li::before {
+.typography-block ul:not(.case-block__list) > li::before {
   content: "";
   display: block;
   position: absolute;
   left: 0.3em;
 }
 
-.typography-block ul:not(.case-block__list) li::before {
+.typography-block ul:not(.case-block__list) > li::before {
   width: 4px;
   height: 4px;
   top: 0.7em;
   background: currentColor;
   border-radius: 50%;
-}
-
-.typography-block ol {
-  counter-reset: i;
-}
-
-.typography-block ol li::before {
-  counter-increment: i;
-  content: counter(i) ".";
-  top: 0;
 }
 
 .typography-block a:not(.article__more, .btn) {
@@ -7752,7 +7785,9 @@ body {
   }
 
   .article-text p,
-  .article-text ul:not([class]) {
+  .article-text ul:not([class]),
+  .article-text ol:not([class]),
+  .article-text ol.wp-block-list {
     font-size: 1.125rem;
     line-height: 155.556%;
   }
@@ -9787,8 +9822,12 @@ body {
 }
 
 @media screen and (max-width: 767.98px) {
-  .typography-block ul:not(.case-block__list),
+  .article-text ol:not(.case-block__list),
   .typography-block ol:not(.case-block__list) {
+    margin-bottom: 1.2em;
+  }
+
+  .typography-block ul:not(.case-block__list) {
     margin-bottom: 1.2em;
   }
 }

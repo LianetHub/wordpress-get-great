@@ -342,9 +342,8 @@ add_action('admin_menu', function () {
     remove_meta_box('authordiv', 'post', 'normal');
 });
 
-add_action('init', function () {
-    remove_post_type_support('post', 'author');
-});
+// Keep native author support: Yoast requires it to generate Article schema.
+// The visible blog author is still selected through the existing ACF field.
 
 register_post_type('clients', [
     'labels' => [
