@@ -14,9 +14,11 @@ if (is_admin() && get_current_screen()->base !== 'toplevel_page_theme-general-se
 $selected_clients = get_field('selected_clients_marquee', 'option');
 
 if (!$selected_clients) {
+    $marquee_field = acf_get_field('field_699abe19d9a0f');
+    $limit = (int) ($marquee_field['max'] ?? 0);
     $selected_clients = get_posts([
         'post_type'      => 'clients',
-        'posts_per_page' => 10,
+        'posts_per_page' => $limit > 0 ? $limit : 20,
         'post_status'    => 'publish',
         'fields'         => 'ids',
         'orderby'        => 'date',

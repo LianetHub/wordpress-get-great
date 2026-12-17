@@ -63,7 +63,7 @@
             "filters": "",
             "return_format": "id",
             "min": "",
-            "max": 10,
+            "max": 20,
             "allow_in_bindings": 0,
             "elements": "",
             "bidirectional": 0,
@@ -95,5 +95,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1783456129
+    "modified": 1797494345
 }
